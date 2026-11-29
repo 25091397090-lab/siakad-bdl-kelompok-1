@@ -6,13 +6,13 @@ namespace App\Controllers;
 
 use App\Core\Config;
 use App\Core\Controller;
-use App\Models\StatistikMk;
+use App\Models\Statistik;
 
 final class StatistikController extends Controller
 {
     public function index(): void
     {
-        $model = new StatistikMk();
+        $model = new Statistik();
         $daftarSemester = $model->daftarSemester();
         $daftarMk = $model->daftarMatakuliah();
         $daftarAngkatan = $model->daftarAngkatan();
@@ -29,7 +29,12 @@ final class StatistikController extends Controller
         $angkatan = filter_var($_GET['angkatan'] ?? '', FILTER_VALIDATE_INT);
         $angkatan = ($angkatan !== false && in_array($angkatan, $daftarAngkatan, true)) ? $angkatan : null;
 
-        $batas = (float) Config::get('app.batas_lulus', 55);
+        // Batas lulus dapat diubah lewat ?batas=; di luar 0-100 atau bukan angka kembali ke default.
+        $batasDefault = (float) Config::get('app.batas_lulus', 55);
+        $batas = filter_var($_GET['batas'] ?? '', FILTER_VALIDATE_FLOAT);
+        if ($batas === false || $batas < 0 || $batas > 100) {
+            $batas = $batasDefault;
+        }
         $adaSemester = $semester !== '';
 
         $this->render('statistik/index', [

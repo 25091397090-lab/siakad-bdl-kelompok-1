@@ -35,6 +35,11 @@ $batasTampil = rtrim(rtrim(number_format($batas, 2, '.', ''), '0'), '.');
         <?php endforeach; ?>
       </select>
     </div>
+    <div class="col-6 col-md-2">
+      <label for="batas" class="form-label mb-1">Batas lulus</label>
+      <input type="number" name="batas" id="batas" class="form-control" min="0" max="100" step="0.01"
+             value="<?= e($batasTampil) ?>">
+    </div>
     <div class="col-12 col-md-4">
       <label for="kode_mk" class="form-label mb-1">Mata kuliah (daftar peserta)</label>
       <select name="kode_mk" id="kode_mk" class="form-select">
@@ -61,7 +66,7 @@ $batasTampil = rtrim(rtrim(number_format($batas, 2, '.', ''), '0'), '.');
     </div>
   </div>
   <div class="form-text mt-2">
-    Semester berlaku untuk bagian 2f, 2g, 2h, dan 2j. Mata kuliah dan angkatan hanya memfilter daftar peserta (2f).
+    Semester berlaku untuk bagian 2f, 2g, 2h, dan 2j; batas lulus (default 55) untuk 2j. Mata kuliah dan angkatan hanya memfilter daftar peserta (2f).
     Bagian 2c selalu mencakup seluruh semester.
   </div>
 </form>
@@ -111,11 +116,11 @@ $batasTampil = rtrim(rtrim(number_format($batas, 2, '.', ''), '0'), '.');
   <div class="table-responsive">
     <table class="table table-striped table-hover mb-0 align-middle">
       <thead>
-        <tr><th>Kode MK</th><th>Mata Kuliah</th><th>NIM</th><th>Nama Mahasiswa</th><th class="text-end">Angkatan</th></tr>
+        <tr><th>Kode MK</th><th>Mata Kuliah</th><th>NIM</th><th>Nama Mahasiswa</th><th class="text-end">Angkatan</th><th class="text-end">Nilai</th></tr>
       </thead>
       <tbody>
         <?php if ($peserta === []) : ?>
-          <tr><td colspan="5" class="text-center text-muted py-3">Tidak ada peserta yang sesuai dengan filter.</td></tr>
+          <tr><td colspan="6" class="text-center text-muted py-3">Tidak ada peserta yang sesuai dengan filter.</td></tr>
         <?php endif; ?>
         <?php foreach ($peserta as $p) : ?>
           <tr>
@@ -124,6 +129,7 @@ $batasTampil = rtrim(rtrim(number_format($batas, 2, '.', ''), '0'), '.');
             <td><?= e((string) $p['nim']) ?></td>
             <td><?= e((string) $p['nama']) ?></td>
             <td class="text-end"><?= e((string) $p['angkatan']) ?></td>
+            <td class="text-end"><?= e(nilai_tampil($p['nilai_angka'])) ?></td>
           </tr>
         <?php endforeach; ?>
       </tbody>
@@ -146,7 +152,7 @@ $batasTampil = rtrim(rtrim(number_format($batas, 2, '.', ''), '0'), '.');
           <tr><td colspan="5" class="text-center text-muted py-3">Belum ada data KRS.</td></tr>
         <?php endif; ?>
         <?php foreach ($nilai as $n) : ?>
-          <tr>
+          <tr<?= (int) $n['jumlah_peserta'] === 0 ? ' class="baris-abu"' : '' ?>>
             <td><?= e((string) $n['kode_mk']) ?></td>
             <td><?= e((string) $n['nama_mk']) ?></td>
             <td class="text-end"><?= e((string) (int) $n['jumlah_peserta']) ?></td>
@@ -176,7 +182,7 @@ $batasTampil = rtrim(rtrim(number_format($batas, 2, '.', ''), '0'), '.');
           <tr><td colspan="4" class="text-center text-muted py-3">Semua mata kuliah memiliki peserta pada semester ini.</td></tr>
         <?php endif; ?>
         <?php foreach ($tanpaPeserta as $t) : ?>
-          <tr>
+          <tr class="baris-abu">
             <td><?= e((string) $t['kode_mk']) ?></td>
             <td><?= e((string) $t['nama_mk']) ?></td>
             <td class="text-end"><?= e((string) (int) $t['sks']) ?></td>
@@ -203,7 +209,7 @@ $batasTampil = rtrim(rtrim(number_format($batas, 2, '.', ''), '0'), '.');
           <tr><td colspan="4" class="text-center text-muted py-3">Belum ada data KRS.</td></tr>
         <?php endif; ?>
         <?php foreach ($tidakLulus as $l) : ?>
-          <tr>
+          <tr<?= (int) $l['jumlah_peserta'] === 0 ? ' class="baris-abu"' : '' ?>>
             <td><?= e((string) $l['kode_mk']) ?></td>
             <td><?= e((string) $l['nama_mk']) ?></td>
             <td class="text-end"><?= e((string) (int) $l['jumlah_peserta']) ?></td>
