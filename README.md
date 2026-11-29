@@ -13,7 +13,7 @@ statistik akademik (Soal **2a–2j**).
 | No | Nama | NIM | Peran |
 |----|------|-----|-------|
 | 1 | Muhammad Riski | 25091397078 | Fondasi, Dashboard (2a), Dokumentasi |
-| 2 |  |  | Master Data (2b, 2d) |
+| 2 | Zakia Febri Rahmawati Basuki | 25091397112 | Master Data (2b, 2d) |
 | 3 | Muhammad Rafi Adiwanto | 25091397090 | KRS, Nilai, Profil Akademik (2e, 2i) |
 | 4 | Muhammad Khananta Putra Sani | 25091397119 | Statistik MK (2c, 2f, 2g, 2h, 2j), Pengujian |
 
