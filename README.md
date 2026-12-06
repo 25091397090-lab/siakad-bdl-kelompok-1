@@ -25,9 +25,10 @@ statistik akademik (Soal **2a–2j**).
 |------|-------|---------|--------|
 | – | Kartu ringkasan (mahasiswa, dosen, MK, baris KRS) + ringkasan semester aktif | `/` | tersedia |
 | 2a | Grafik jumlah mahasiswa per prodi (Chart.js) | `/` | tersedia |
-| 2b | Daftar mata kuliah + dosen pengampu | `/matakuliah` | dikerjakan Anggota 2 |
+| – | CRUD Master Data Mahasiswa, Dosen, Mata Kuliah | `/mahasiswa`, `/dosen`, `/matakuliah` | tersedia |
+| 2b | Daftar mata kuliah + dosen pengampu | `/matakuliah` | tersedia |
 | 2c | Rata-rata nilai per MK | `/statistik` | dikerjakan Anggota 4 |
-| 2d | Beban mengajar dosen (≥ 2 MK) | `/dosen` | dikerjakan Anggota 2 |
+| 2d | Beban mengajar dosen (≥ 2 MK) | `/dosen` | tersedia |
 | 2e | Total SKS per semester | `/akademik/mahasiswa/{nim}` | dikerjakan Anggota 3 |
 | 2f | Daftar peserta MK + filter angkatan | `/statistik` | dikerjakan Anggota 4 |
 | 2g | Nilai tertinggi/terendah/jumlah peserta | `/statistik` | dikerjakan Anggota 4 |
