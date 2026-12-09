@@ -39,7 +39,7 @@ Pada aplikasi, kata kunci pencarian dan angka minimal masuk lewat parameter bern
 - **2b** (`/matakuliah`): 6 baris. IF201 Basis Data (Dr. Hartono, M.Kom.), IF202 Struktur Data (Rina Wulandari, M.T.), IF203 Pemrograman Web (Rina Wulandari, M.T.), IF204 Jaringan Komputer (Bayu Aji, M.Kom.), IF205 Kecerdasan Buatan (Dr. Hartono, M.Kom.), SI201 Analisis dan Perancangan Sistem (Sinta Dewi, M.Si.).
 - **2d** (`/dosen?beban=1&minimal=2`): 2 baris. Dr. Hartono, M.Kom. (2 MK, 7 SKS) dan Rina Wulandari, M.T. (2 MK, 7 SKS). Bayu Aji dan Sinta Dewi (masing-masing 1 MK) tidak tampil.
 
-Hasil di atas diperiksa dengan menjalankan query pada salinan data awal di SQLite. Cocokkan lagi di MySQL/Laragon saat mengambil tangkapan layar bukti.
+Hasil di atas sudah dicocokkan dengan menjalankan aplikasi di MySQL (Laragon).
 
 ## Aturan bisnis yang diterapkan
 
