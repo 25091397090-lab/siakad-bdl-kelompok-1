@@ -157,37 +157,46 @@ $jsonJumlah = json_encode(
   <script>
     // Soal 2a: grafik jumlah mahasiswa per prodi (data dari COUNT + GROUP BY di model).
     (function () {
-      const canvas = document.getElementById('grafik-prodi');
-      if (!canvas || typeof Chart === 'undefined') {
-        return;
-      }
+      function gambarGrafik() {
+        const canvas = document.getElementById('grafik-prodi');
+        if (!canvas || typeof Chart === 'undefined') {
+          return;
+        }
 
-      new Chart(canvas, {
-        type: 'bar',
-        data: {
-          labels: <?= $jsonLabel ?>,
-          datasets: [{
-            label: 'Jumlah mahasiswa',
-            data: <?= $jsonJumlah ?>,
-            backgroundColor: 'rgba(13, 110, 253, 0.6)',
-            borderColor: 'rgba(13, 110, 253, 1)',
-            borderWidth: 1
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false }
+        new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels: <?= $jsonLabel ?>,
+            datasets: [{
+              label: 'Jumlah mahasiswa',
+              data: <?= $jsonJumlah ?>,
+              backgroundColor: 'rgba(13, 110, 253, 0.6)',
+              borderColor: 'rgba(13, 110, 253, 1)',
+              borderWidth: 1
+            }]
           },
-          scales: {
-            y: {
-              beginAtZero: true,
-              ticks: { precision: 0 }
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: { precision: 0 }
+              }
             }
           }
-        }
-      });
+        });
+      }
+
+      // Skrip Chart.js dimuat di akhir layout, jadi grafik dibuat setelah DOM siap.
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', gambarGrafik);
+      } else {
+        gambarGrafik();
+      }
     })();
   </script>
 <?php endif; ?>

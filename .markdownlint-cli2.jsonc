@@ -1,0 +1,16 @@
+{
+  // Aturan markdownlint untuk dokumentasi SiAkad.
+  // Jalankan: npx --yes markdownlint-cli2 "*.md" "docs/*.md"
+  "config": {
+    // Panjang baris wajar 120 karakter; tabel dan blok kode tidak dibatasi
+    // karena isinya memang lebar.
+    "MD013": {
+      "line_length": 120,
+      "tables": false,
+      "code_blocks": false,
+      "headings": false
+    },
+    // Gaya spasi pipa tabel dibiarkan mengikuti format yang sudah dipakai.
+    "MD060": false
+  }
+}
