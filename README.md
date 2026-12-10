@@ -17,8 +17,6 @@ statistik akademik (Soal **2a–2j**).
 | 3 | Muhammad Rafi Adiwanto | 25091397090 | KRS, Nilai, Profil Akademik (2e, 2i) |
 | 4 | Muhammad Khananta Putra Sani | 25091397119 | Statistik MK (2c, 2f, 2g, 2h, 2j), Pengujian |
 
-> Isi kolom Nama dan NIM sebelum dikumpulkan.
-
 ## Fitur
 
 | Kode | Fitur | Halaman | Status |
@@ -27,16 +25,16 @@ statistik akademik (Soal **2a–2j**).
 | 2a | Grafik jumlah mahasiswa per prodi (Chart.js) | `/` | tersedia |
 | – | CRUD Master Data Mahasiswa, Dosen, Mata Kuliah | `/mahasiswa`, `/dosen`, `/matakuliah` | tersedia |
 | 2b | Daftar mata kuliah + dosen pengampu | `/matakuliah` | tersedia |
-| 2c | Rata-rata nilai per MK | `/statistik` | dikerjakan Anggota 4 |
+| 2c | Rata-rata nilai per MK | `/statistik` | tersedia |
 | 2d | Beban mengajar dosen (≥ 2 MK) | `/dosen` | tersedia |
-| 2e | Total SKS per semester | `/akademik/mahasiswa/{nim}` | dikerjakan Anggota 3 |
-| 2f | Daftar peserta MK + filter angkatan | `/statistik` | dikerjakan Anggota 4 |
-| 2g | Nilai tertinggi/terendah/jumlah peserta | `/statistik` | dikerjakan Anggota 4 |
-| 2h | MK tanpa peserta (baris abu-abu) | `/statistik` | dikerjakan Anggota 4 |
-| 2i | Rata-rata tertimbang SKS | `/akademik/mahasiswa/{nim}` | dikerjakan Anggota 3 |
-| 2j | Jumlah mahasiswa tidak lulus (< 55) | `/statistik` | dikerjakan Anggota 4 |
+| 2e | Total SKS per semester | `/akademik/mahasiswa/{nim}` | tersedia |
+| 2f | Daftar peserta MK + filter angkatan | `/statistik` | tersedia |
+| 2g | Nilai tertinggi/terendah/jumlah peserta | `/statistik` | tersedia |
+| 2h | MK tanpa peserta (baris abu-abu) | `/statistik` | tersedia |
+| 2i | Rata-rata tertimbang SKS | `/akademik/mahasiswa/{nim}` | tersedia |
+| 2j | Jumlah mahasiswa tidak lulus (< 55) | `/statistik` | tersedia |
 
-Menu sidebar untuk halaman yang belum selesai akan menampilkan halaman 404 sampai fiturnya dibuat.
+Semua menu sidebar sudah aktif. Alamat yang tidak dikenal menampilkan halaman 404 yang ramah.
 
 ## Prasyarat
 
@@ -148,7 +146,7 @@ INSERT INTO users (username, password_hash, nama) VALUES ('admin', '<hash>', 'Ad
 
 ## Struktur Folder
 
-```
+```text
 siakad/
 |-- app/
 |   |-- bootstrap.php   <- autoload, config, TANGGAL_ACUAN, session
