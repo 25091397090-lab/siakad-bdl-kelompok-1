@@ -1,0 +1,14 @@
+# Normalisasi line ending: repo dan checkout selalu LF.
+# Ini membuat phpcs (PSR-12) lulus di Windows, macOS, dan Linux
+# walau core.autocrlf berbeda antar laptop anggota.
+* text=auto eol=lf
+
+# File biner: jangan diubah line ending-nya.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.zip binary
+*.pdf binary
