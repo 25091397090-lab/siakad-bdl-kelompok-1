@@ -5,9 +5,7 @@ if ($base !== '' && str_starts_with($path, $base)) {
     $path = '/' . trim(substr($path, strlen($base)), '/');
 }
 
-// Halaman yang fiturnya belum dibuat. Hapus path dari daftar ini setelah
-// halamannya selesai (lihat pembagian tugas di README).
-$belumSiap = ['/krs', '/akademik/mahasiswa'];
+$belumSiap = [];
 
 // Daftar menu: [judul grup => [[label, path], ...]]
 $menu = [
