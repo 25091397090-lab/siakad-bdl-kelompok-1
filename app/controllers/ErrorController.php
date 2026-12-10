@@ -17,21 +17,6 @@ final class ErrorController extends Controller
      * @var array<string, array{judul: string, pemilik: string, soal: string}>
      */
     private const HALAMAN_BELUM_SIAP = [
-        '/mahasiswa' => [
-            'judul' => 'Master Data Mahasiswa',
-            'pemilik' => 'Anggota 2',
-            'soal' => 'CRUD mahasiswa',
-        ],
-        '/dosen' => [
-            'judul' => 'Master Data Dosen',
-            'pemilik' => 'Anggota 2',
-            'soal' => 'Soal 2b & 2d',
-        ],
-        '/matakuliah' => [
-            'judul' => 'Master Data Mata Kuliah',
-            'pemilik' => 'Anggota 2',
-            'soal' => 'Soal 2b',
-        ],
         '/krs' => [
             'judul' => 'Kartu Rencana Studi',
             'pemilik' => 'Anggota 3',

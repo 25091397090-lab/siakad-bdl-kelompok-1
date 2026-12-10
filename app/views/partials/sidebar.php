@@ -7,7 +7,7 @@ if ($base !== '' && str_starts_with($path, $base)) {
 
 // Halaman yang fiturnya belum dibuat. Hapus path dari daftar ini setelah
 // halamannya selesai (lihat pembagian tugas di README).
-$belumSiap = ['/mahasiswa', '/dosen', '/matakuliah', '/krs', '/akademik/mahasiswa'];
+$belumSiap = ['/krs', '/akademik/mahasiswa'];
 
 // Daftar menu: [judul grup => [[label, path], ...]]
 $menu = [

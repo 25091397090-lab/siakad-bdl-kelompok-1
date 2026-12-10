@@ -14,6 +14,9 @@
   <div class="card-body">
     <ul class="mb-0">
       <li><a href="<?= e(url('/')) ?>">Dashboard</a> – ringkasan data dan grafik mahasiswa per prodi (Soal 2a)</li>
+      <li><a href="<?= e(url('/mahasiswa')) ?>">Mahasiswa</a> – CRUD data mahasiswa</li>
+      <li><a href="<?= e(url('/dosen')) ?>">Dosen</a> – CRUD dosen + beban mengajar (Soal 2d)</li>
+      <li><a href="<?= e(url('/matakuliah')) ?>">Mata Kuliah</a> – CRUD mata kuliah + dosen pengampu (Soal 2b)</li>
     </ul>
   </div>
 </div>
